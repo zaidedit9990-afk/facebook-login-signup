@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
+<style>
+    body {
+        font-family: Poppins, sans-serif;
+        background: #f0f2f5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        height: 100vh;
+    }
+
+    .container {
+        background: #fff;
+        width: 380px;
+        max-width: 100%;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 22px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 8px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        outline: none;
+        font-size: 14px;
+    }
+
+    input:focus, select:focus {
+        border-color: #1877f2;
+    }
+
+    .dob, .gender {
+        margin-top: 12px;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .dob-select {
+        display: flex;
+        justify-content: space-between;
+        gap: 5px;
+    }
+
+    .dob-select select {
+        width: 32%;
+    }
+
+    .genderBox {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 8px;
+        gap: 5px;
+    }
+
+    .genderBox label {
+        background: #f0f2f5;
+        padding: 8px 10px;
+        border-radius: 6px;
+        width: 32%;
+        text-align: center;
+        border: 1px solid #ccc;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #42b72a;
+        border: none;
+        margin-top: 15px;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    button:hover {
+        background: #36a420;
+    }
+
+    .login {
+        text-align: center;
+        margin-top: 12px;
+    }
+
+    .login a {
+        text-decoration: none;
+        color: #1877f2;
+        font-weight: 600;
+    }
+
+
+    /* ======================
+       📱 MOBILE RESPONSIVE
+       ====================== */
+    @media (max-width: 480px) {
+
+        body {
+            padding: 10px;
+            height: auto;
+        }
+
+        .container {
+            width: 100%;
+            padding: 18px;
+        }
+
+        h2 {
+            font-size: 20px;
+        }
+
+        input, select {
+            font-size: 13px;
+            padding: 9px;
+        }
+
+        .dob-select {
+            flex-direction: column;
+        }
+
+        .dob-select select {
+            width: 100%;
+        }
+
+        .genderBox {
+            flex-direction: column;
+        }
+
+        .genderBox label {
+            width: 100%;
+            font-size: 13px;
+            padding: 10px;
+        }
+
+        button {
+            padding: 12px;
+            font-size: 15px;
+        }
+        /* 🔽 320px SCREEN SPECIAL FIX */
+@media (max-width: 320px) {
+
+    .genderBox {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .genderBox label {
+        width: 100%;
+        padding: 6px 8px;   /* smaller */
+        font-size: 12px;    /* smaller text */
+        border-radius: 5px;
+    }
+
+    input, select {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    button {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Create New Account</h2>
+
+    <!-- NAME -->
+    <input id="fName" type="text" placeholder="First Name">
+    <input id="lName" type="text" placeholder="Last Name">
+
+    <!-- DOB -->
+    <div class="dob">Date of Birth</div>
+    <div class="dob-select">
+        <select id="day">
+            <option value="">Day</option>
+        </select>
+
+        <select id="month">
+            <option value="">Month</option>
+            <option value="1">Jan</option>
+            <option value="2">Feb</option>
+            <option value="3">Mar</option>
+            <option value="4">Apr</option>
+            <option value="5">May</option>
+            <option value="6">Jun</option>
+            <option value="7">Jul</option>
+            <option value="8">Aug</option>
+            <option value="9">Sep</option>
+            <option value="10">Oct</option>
+            <option value="11">Nov</option>
+            <option value="12">Dec</option>
+        </select>
+
+        <select id="year">
+            <option value="">Year</option>
+        </select>
+    </div>
+
+    <!-- GENDER -->
+    <div class="gender">Gender</div>
+    <div class="genderBox">
+        <label><input id="male" type="radio" name="gender" value="Male"> Male</label>
+        <label><input id="female" type="radio" name="gender" value="Female"> Female</label>
+        <label><input id="other" type="radio" name="gender" value="Other"> Other</label>
+    </div>
+
+    <!-- EMAIL PASSWORD -->
+    <input id="email" type="text" placeholder="Email or Mobile Number">
+    <input id="password" type="password" placeholder="New Password">
+
+    <!-- SIGNUP BUTTON -->
+    <button id="signupBtn">Sign Up</button>
+
+    <div class="login">
+        <a href="index.html">Already have an account?</a>
+    </div>
+</div>
+
+
+<script>
+    // Populate days
+    const daySelect = document.getElementById("day");
+    for (let i = 1; i <= 31; i++) {
+        daySelect.innerHTML += `<option value="${i}">${i}</option>`;
+    }
+
+    // Populate years
+    const yearSelect = document.getElementById("year");
+    for (let y = 2025; y >= 1970; y--) {
+        yearSelect.innerHTML += `<option value="${y}">${y}</option>`;
+    }
+
+    // Signup logic
+    document.getElementById("signupBtn").addEventListener("click", (e) => {
+        e.preventDefault();
+
+        let fName = document.getElementById("fName").value;
+        let lName = document.getElementById("lName").value;
+
+        let day = document.getElementById("day").value;
+        let month = document.getElementById("month").value;
+        let year = document.getElementById("year").value;
+
+        let email = document.getElementById("email").value;
+        let password = document.getElementById("password").value;
+
+        let gender = document.querySelector("input[name='gender']:checked");
+
+        console.log("=== SIGNUP DATA ===");
+        console.log("First Name:", fName);
+        console.log("Last Name:", lName);
+        console.log("DOB:", `${day}-${month}-${year}`);
+        console.log("Gender:", gender ? gender.value : "Not selected");
+        console.log("Email:", email);
+        console.log("Password:", password);
+    });
+</script>
+
+</body>
+</html>
